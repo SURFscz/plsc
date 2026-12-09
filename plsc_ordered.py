@@ -314,6 +314,10 @@ def create(src, dst):
                 src_uid = util.uid(src_user)
                 logging.debug("    - src_uid: {}/{}".format(src_id, src_uid))
 
+                # We can not provision users without a valid username (uid)
+                if src_user.get('username') == None:
+                    continue
+
                 # convert the BS data to an LDAP record
                 dst_rdn, dst_entry = sbs2ldap_record(src_uid, src_user)
                 dst_dn = f"{dst_rdn},ou=People,o={co_identifier},dc=ordered,dc={service},{dst.basedn}"
@@ -410,6 +414,11 @@ def create(src, dst):
                 members = []
                 for src_id, src_detail in users.items():
                     src_user = src_detail['user']
+
+                    # We can not provision users without a valid username (uid)
+                    if src_user.get('username') == None:
+                        continue
+
                     src_uid = util.uid(src_user)
                     dst_rdn, dst_entry = sbs2ldap_record(src_uid, src_user)
 
