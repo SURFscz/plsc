@@ -7,6 +7,7 @@ import plsc_ordered
 class TestPlscOrdered(TestCase):
 
     def test_create_skips_users_without_username(self):
+        # Arrange
         service = "test-service"
         basedn = "dc=example,dc=org"
         co_identifier = "example.test-co"
@@ -62,8 +63,10 @@ class TestPlscOrdered(TestCase):
         )
         dst.rfind.return_value = {}
 
+        # Act
         plsc_ordered.create(src, dst)
 
+        # Assert
         stored_entries = dst.store.call_args_list
         stored_people_dns = [
             call.args[0]
